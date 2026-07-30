@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Windows-suffixed TFM (not WinExe, no UseWinUI/EnableMsixTooling) so
+         Models/Services can use Windows.Storage.ApplicationData while staying
+         a plain library: no packaging platform constraints, so the test
+         project can reference it as ordinary AnyCPU. -->
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>PomodoroTimer</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Allows PomodoroTimer.Tests to call TimerService.AdvanceOneSecond() directly,
+         driving the countdown deterministically instead of waiting on the real timer. -->
+    <InternalsVisibleTo Include="PomodoroTimer.Tests" />
+  </ItemGroup>
+
+</Project>

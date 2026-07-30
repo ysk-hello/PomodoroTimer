@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="PomodoroTimer.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:PomodoroTimer.Views"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <ScrollViewer Padding="24">
+        <StackPanel Spacing="24" MaxWidth="360" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" />
+
+            <NumberBox
+                Header="Work session (minutes)"
+                Value="{x:Bind ViewModel.WorkMinutes, Mode=TwoWay}"
+                Minimum="1"
+                Maximum="180"
+                SpinButtonPlacementMode="Inline"
+                AutomationProperties.AutomationId="WorkMinutesNumberBox" />
+
+            <NumberBox
+                Header="Break session (minutes)"
+                Value="{x:Bind ViewModel.BreakMinutes, Mode=TwoWay}"
+                Minimum="1"
+                Maximum="60"
+                SpinButtonPlacementMode="Inline"
+                AutomationProperties.AutomationId="BreakMinutesNumberBox" />
+
+            <RadioButtons
+                Header="Theme"
+                SelectedIndex="{x:Bind ViewModel.ThemeIndex, Mode=TwoWay}"
+                AutomationProperties.AutomationId="ThemeRadioButtons">
+                <RadioButton Content="Light" AutomationProperties.AutomationId="LightThemeRadioButton" />
+                <RadioButton Content="Dark" AutomationProperties.AutomationId="DarkThemeRadioButton" />
+            </RadioButtons>
+        </StackPanel>
+    </ScrollViewer>
+</Page>
